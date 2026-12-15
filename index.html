@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Um jogo de procurar personagens escondidos em cenários cheios de detalhes.">
+  <title>Cadê o Nico? — jogo de observação</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Cadê o Nico? início">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>cadê o <strong>Nico?</strong></span>
+      </a>
+      <span class="top-note">UM JOGO DE OLHOS BEM ABERTOS</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> DESAFIO DE OBSERVAÇÃO</div>
+      <h1>Tem alguém <em>escondido</em> por aqui.</h1>
+      <p>Explore cada cantinho da cena e encontre o personagem antes que o tempo acabe.</p>
+    </section>
+
+    <section class="game-layout" aria-label="Área do jogo">
+      <aside class="side-panel">
+        <div class="level-row">
+          <span class="small-label">SUA AVENTURA</span>
+          <span class="level-count" id="levelCount">FASE 1 DE 3</span>
+        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+
+        <div class="target-card">
+          <div class="target-heading">QUEM VOCÊ PROCURA?</div>
+          <div class="target-person" aria-hidden="true">
+            <svg viewBox="0 0 100 112" role="img" aria-label="Desenho do Nico">
+              <ellipse cx="50" cy="104" rx="29" ry="5" fill="#d7d0b9"/>
+              <path d="M31 64 Q50 52 69 64 L76 101 H24Z" fill="#b7e34a" stroke="#244a3d" stroke-width="3"/>
+              <path d="M33 68 L67 68 M31 78 L69 78 M28 89 L72 89" stroke="#fff7dc" stroke-width="5"/>
+              <path d="M37 97 L35 108 M63 97 L65 108" stroke="#344b43" stroke-width="7" stroke-linecap="round"/>
+              <path d="M35 30 Q50 12 65 30 L69 57 Q50 74 31 57Z" fill="#c98758" stroke="#6f4837" stroke-width="2.5"/>
+              <path d="M31 34 Q30 12 50 10 Q70 12 69 34Z" fill="#7651a8" stroke="#49336b" stroke-width="3"/>
+              <path d="M25 34 Q50 28 75 34" stroke="#49336b" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="43" cy="43" r="3" fill="#263e37"/><circle cx="57" cy="43" r="3" fill="#263e37"/>
+              <path d="M44 53 Q50 58 56 53" fill="none" stroke="#784634" stroke-width="2" stroke-linecap="round"/>
+              <path d="M24 67 Q13 71 18 96 L30 94 L34 71Z" fill="#ef8b39" stroke="#9e572d" stroke-width="2"/>
+              <path d="M76 67 Q87 71 82 96 L70 94 L66 71Z" fill="#ef8b39" stroke="#9e572d" stroke-width="2"/>
+            </svg>
+          </div>
+          <h2>Nico, o explorador</h2>
+          <p>Procure por estas pistas:</p>
+          <ul class="clues">
+            <li><span class="clue-swatch lime"></span> Camiseta verde-limão listrada</li>
+            <li><span class="clue-swatch purple"></span> Chapéu roxo</li>
+            <li><span class="clue-swatch orange"></span> Mochila laranja</li>
+          </ul>
+        </div>
+
+        <div class="controls-card">
+          <div class="control-title">MODO DE JOGO</div>
+          <div class="mode-switch" role="group" aria-label="Modo de jogo">
+            <button class="mode-btn active" id="timedMode" type="button" aria-pressed="true">⏱ Com tempo</button>
+            <button class="mode-btn" id="relaxedMode" type="button" aria-pressed="false">☁ Sem tempo</button>
+          </div>
+          <div class="timer-wrap" id="timerWrap">
+            <div>
+              <span class="small-label">TEMPO RESTANTE</span>
+              <strong id="timer">60</strong>
+            </div>
+            <span class="timer-icon" aria-hidden="true">◷</span>
+          </div>
+          <div class="score-line">
+            <span>Pontuação</span>
+            <strong id="score">0</strong>
+          </div>
+          <button class="restart-btn" id="restartBtn" type="button">↻ Reiniciar fase</button>
+        </div>
+      </aside>
+
+      <div class="scene-column">
+        <div class="scene-toolbar">
+          <div>
+            <span class="scene-kicker" id="sceneKicker">CENÁRIO 01</span>
+            <h2 id="sceneTitle">Um dia na praia</h2>
+          </div>
+          <span class="scene-hint"><span aria-hidden="true">⌖</span> Toque na cena para procurar</span>
+        </div>
+        <div class="scene-frame" id="sceneFrame">
+          <div id="scene" class="scene" role="group" aria-label="Ilustração interativa do cenário"></div>
+          <div class="scene-feedback" id="feedback" role="status" aria-live="polite">Encontre o Nico!</div>
+          <div class="scene-overlay" id="overlay" hidden>
+            <div class="overlay-card">
+              <div class="overlay-icon" id="overlayIcon">✦</div>
+              <h3 id="overlayTitle">Muito bem!</h3>
+              <p id="overlayText">Você encontrou o Nico.</p>
+              <button id="nextBtn" class="primary-btn" type="button">Próxima fase →</button>
+            </div>
+          </div>
+        </div>
+        <div class="scene-footer">
+          <span><span class="legend-dot"></span> Cada clique é uma tentativa</span>
+          <span id="attempts">0 tentativas</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Feito para brincar, observar e se divertir.</span>
+      <span>✦ <strong>Cadê o Nico?</strong> <span id="year"></span></span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
